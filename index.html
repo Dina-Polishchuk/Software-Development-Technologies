@@ -2,58 +2,101 @@
 <html lang="uk">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Сирники з сиру — кулінарний рецепт</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Кулінарний рецепт сирників: інгредієнти, покрокове приготування, таймер і пошук рецептів.">
+  <title>Смачні рецепти — сирники з сиру</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="hero">
-    <h1>Сирники з кисломолочного сиру</h1>
-    <p class="lead">М'які всередині, золотисті зовні. Простий рецепт для сніданку.</p>
-    <button id="theme-btn" type="button">Темна тема</button>
-    <ul class="meta">
-      <li><strong>15 хв</strong> підготовка</li>
-      <li><strong>15 хв</strong> смаження</li>
-      <li><strong>30 хв</strong> разом</li>
-      <li><strong id="portions">4</strong> порції</li>
-    </ul>
+  <header class="topbar">
+    <a class="logo" href="#top">Смачні рецепти</a>
+    <button id="burger" class="icon-btn burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu">&#9776;</button>
+    <nav id="menu" class="menu" aria-label="Головне меню">
+      <a href="#search">Пошук</a>
+      <a href="#ingredients">Інгредієнти</a>
+      <a href="#steps">Приготування</a>
+      <a href="#timer">Таймер</a>
+      <button id="theme-btn" type="button">Темна тема</button>
+    </nav>
   </header>
 
-  <main class="layout">
-    <section class="ingredients" aria-labelledby="ing-title">
-      <h2 id="ing-title">Інгредієнти</h2>
-      <label class="servings">Порцій:
-        <input id="servings" type="number" min="1" max="20" value="4">
-      </label>
-      <ul id="ing-list">
-        <li>Сир кисломолочний — <span class="amount" data-base="500">500</span> г</li>
-        <li>Яйце — <span class="amount" data-base="1">1</span> шт.</li>
-        <li>Цукор — <span class="amount" data-base="2">2</span> ст.&nbsp;л.</li>
-        <li>Ванільний цукор — <span class="amount" data-base="1">1</span> пак.</li>
-        <li>Борошно — <span class="amount" data-base="4">4</span> ст.&nbsp;л. і трохи для обсипання</li>
-        <li>Сіль — щіпка</li>
-        <li>Олія для смаження — <span class="amount" data-base="3">3</span> ст.&nbsp;л.</li>
-        <li>Сметана для подачі</li>
+  <section class="hero" id="top">
+    <div class="hero-text">
+      <h1>Сирники з кисломолочного сиру</h1>
+      <p class="lead">М'які всередині, золотисті зовні. Простий рецепт для сніданку.</p>
+      <ul class="meta">
+        <li><strong>15 хв</strong> підготовка</li>
+        <li><strong>15 хв</strong> смаження</li>
+        <li><strong>30 хв</strong> разом</li>
+        <li><strong id="portions">4</strong> порції</li>
       </ul>
-      <form id="add-form">
-        <input id="new-ing" type="text" placeholder="Свій інгредієнт" aria-label="Свій інгредієнт">
-        <button type="submit">Додати</button>
-      </form>
-      <p id="msg" role="status"></p>
+    </div>
+  </section>
+
+  <main>
+    <section class="wrap" id="search" aria-labelledby="search-title">
+      <h2 id="search-title">Знайти рецепт</h2>
+      <input id="search-input" type="search" placeholder="Наприклад: сир, борщ, сніданок" aria-label="Пошук рецептів" autocomplete="off">
+      <p id="search-count" role="status"></p>
+      <div id="cards" class="cards"></div>
     </section>
 
-    <section class="steps" aria-labelledby="steps-title">
-      <h2 id="steps-title">Приготування</h2>
-      <ol>
-        <li>Розімніть сир виделкою, щоб не було великих грудочок.</li>
-        <li>Додайте яйце, цукор, ванільний цукор і сіль, перемішайте.</li>
-        <li>Всипте борошно та замісіть м'яке тісто, яке не липне до рук.</li>
-        <li>Сформуйте кружечки товщиною близько 1,5 см і обваляйте їх у борошні.</li>
-        <li>Розігрійте олію й смажте сирники по 3 хвилини з кожного боку до золотистої скоринки.</li>
-        <li>Викладіть на паперовий рушник, щоб прибрати зайвий жир, і подавайте зі сметаною.</li>
-      </ol>
+    <div class="wrap layout" id="recipe">
+      <section class="ingredients" id="ingredients" aria-labelledby="ing-title">
+        <h2 id="ing-title">Інгредієнти</h2>
+        <label class="servings">Порцій:
+          <input id="servings" type="number" inputmode="numeric" min="1" max="20" value="4">
+        </label>
+        <ul id="ing-list">
+          <li>Сир кисломолочний — <span class="amount" data-base="500">500</span> г</li>
+          <li>Яйце — <span class="amount" data-base="1">1</span> шт.</li>
+          <li>Цукор — <span class="amount" data-base="2">2</span> ст.&nbsp;л.</li>
+          <li>Ванільний цукор — <span class="amount" data-base="1">1</span> пак.</li>
+          <li>Борошно — <span class="amount" data-base="4">4</span> ст.&nbsp;л. і трохи для обсипання</li>
+          <li>Сіль — щіпка</li>
+          <li>Олія для смаження — <span class="amount" data-base="3">3</span> ст.&nbsp;л.</li>
+          <li>Сметана для подачі</li>
+        </ul>
+        <form id="add-form">
+          <input id="new-ing" type="text" placeholder="Свій інгредієнт" aria-label="Свій інгредієнт">
+          <button type="submit">Додати</button>
+        </form>
+        <p id="msg" role="status"></p>
+      </section>
+
+      <section class="steps" id="steps" aria-labelledby="steps-title">
+        <h2 id="steps-title">Приготування</h2>
+        <ol>
+          <li>Розімніть сир виделкою, щоб не було великих грудочок.</li>
+          <li>Додайте яйце, цукор, ванільний цукор і сіль, перемішайте.</li>
+          <li>Всипте борошно та замісіть м'яке тісто, яке не липне до рук.</li>
+          <li>Сформуйте кружечки товщиною близько 1,5 см і обваляйте їх у борошні.</li>
+          <li>Розігрійте олію й смажте сирники по 3 хвилини з кожного боку до золотистої скоринки.</li>
+          <li>Викладіть на паперовий рушник, щоб прибрати зайвий жир, і подавайте зі сметаною.</li>
+        </ol>
+      </section>
+    </div>
+
+    <section class="wrap" id="timer" aria-labelledby="timer-title">
+      <h2 id="timer-title">Таймер смаження</h2>
+      <div class="embed">
+        <iframe title="Таймер смаження" loading="lazy"
+          srcdoc="<style>body{margin:0;display:grid;place-items:center;min-height:100vh;font-family:sans-serif;background:#fff3d6;color:#1f2a2e;text-align:center}p{margin:.25rem 0}#t{font-size:2.75rem;font-weight:700}button,input{min-height:44px;font:inherit;border-radius:12px}button{min-width:44px;padding:0 1.25rem;border:0;background:#8e2f4f;color:#fff;cursor:pointer;margin:.25rem}input{width:5rem;padding:0 .5rem;border:1px solid #55646a}</style><div><p id='t'>03:00</p><label>Хвилин: <input id='m' type='number' inputmode='numeric' min='1' max='60' value='3'></label><p><button id='s'>Старт</button><button id='r'>Скинути</button></p><p id='n'></p></div><script>var left=180,timer=null;function show(){var a=Math.floor(left/60),b=left%60;t.textContent=(a<10?'0':'')+a+':'+(b<10?'0':'')+b}function setFromInput(){var v=parseInt(m.value,10);if(!v||v<1){v=1}if(v>60){v=60}m.value=v;left=v*60;show()}function beep(){try{var c=new AudioContext(),o=c.createOscillator();o.connect(c.destination);o.start();setTimeout(function(){o.stop()},600)}catch(e){}}m.oninput=function(){if(!timer){setFromInput()}};s.onclick=function(){if(timer){clearInterval(timer);timer=null;s.textContent='Продовжити';return}if(left<=0){setFromInput()}n.textContent='';s.textContent='Пауза';timer=setInterval(function(){left--;show();if(left<=0){clearInterval(timer);timer=null;s.textContent='Старт';n.textContent='Час вийшов! Перегортайте.';beep()}},1000)};r.onclick=function(){clearInterval(timer);timer=null;s.textContent='Старт';n.textContent='';setFromInput()};</script>"></iframe>
+      </div>
     </section>
   </main>
+
+  <dialog id="recipe-dialog" aria-labelledby="dlg-title">
+    <div class="dlg-body">
+      <button id="dlg-close" class="icon-btn dlg-close" type="button" aria-label="Закрити">&#10005;</button>
+      <h2 id="dlg-title"></h2>
+      <p id="dlg-meta" class="lead"></p>
+      <h3>Інгредієнти</h3>
+      <ul id="dlg-ing"></ul>
+      <h3>Приготування</h3>
+      <ol id="dlg-steps"></ol>
+    </div>
+  </dialog>
 
   <footer class="footer">Смачного!</footer>
   <script src="script.js"></script>

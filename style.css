@@ -1,0 +1,105 @@
+:root {
+  --bg: #f2f5f3;
+  --surface: #ffffff;
+  --ink: #1f2a2e;
+  --muted: #5b6a6f;
+  --accent: #e2a72e;
+  --berry: #8e2f4f;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+h1, h2 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; }
+
+.hero {
+  padding: 3rem 1.5rem 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.hero h1 { font-size: clamp(2rem, 6vw, 3.5rem); margin: 0 0 .5rem; color: var(--berry); }
+.lead { margin: 0 0 1.5rem; color: var(--muted); max-width: 55ch; }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.meta li {
+  background: var(--surface);
+  border-left: 4px solid var(--accent);
+  padding: .5rem 1rem;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.meta strong { font-size: 1.2rem; margin-right: .25rem; }
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+}
+
+.ingredients {
+  align-self: start;
+  position: sticky;
+  top: 1rem;
+  background: var(--surface);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+}
+.ingredients h2, .steps h2 { margin-top: 0; }
+.ingredients ul { margin: 0; padding-left: 1.2rem; }
+.ingredients li { margin-bottom: .5rem; }
+.ingredients li::marker { color: var(--accent); }
+
+.steps ol { counter-reset: step; list-style: none; margin: 0; padding: 0; }
+.steps li {
+  counter-increment: step;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+}
+.steps li::before {
+  content: counter(step);
+  flex: 0 0 2.25rem;
+  height: 2.25rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--berry);
+  color: #fff;
+  font-weight: 700;
+}
+
+.footer {
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--muted);
+}
+
+@media (max-width: 800px) {
+  .layout { grid-template-columns: 1fr; }
+  .ingredients { position: static; }
+}
+
+@media (max-width: 480px) {
+  .hero { padding-top: 2rem; }
+  .meta li { flex: 1 1 45%; }
+  body { font-size: 1rem; }
+}
